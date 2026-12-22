@@ -16,6 +16,10 @@ against the same tests (see `05-dev-workflow.md`, "Sonnet evaluation").
 ADR-C (viewports and page identity), ADR-D (check lifecycle and context) and L4â€“L7 are listed in
 [plan review M0](../docs/arch/plan-M0.md). Each affected task in `03-tasks.md` has a "Decide before" note.
 
+### 4. Location of `RunDiff`
+`reports` and `notify` consume `RunDiff` but may not import `pipeline`. Needs an ADR before M11.4, see the second
+finding in the [M0.1 architecture review](../docs/tasks/M0.1/arch-review.md).
+
 ## Decisions made (2026-12-22)
 
 | Decision | Where it is recorded |
@@ -33,3 +37,4 @@ ADR-C (viewports and page identity), ADR-D (check lifecycle and context) and L4â
 | Shared types, `normalize_url` and `fingerprint` live in `webpulse/domain` | [ADR-0001](../docs/adr/0001-shared-domain-layer.md) |
 | `config` owns the whole `jobs.yaml` schema; priority CLI > env > job > YAML defaults > built-in | [ADR-0002](../docs/adr/0002-config-owns-jobs-schema.md) |
 | "CI is green" (M0.4) is verified on a real GitHub remote; the user provides it and approves the one push | `03-tasks.md`, M0.4 |
+| M0.5 creates a docstring-only `dashboard/app.py`, so the dashboard import contract is enforced from the start; its violation test uses a file under `dashboard/pages/` | `03-tasks.md`, M0.5 and M6.1 |

@@ -18,3 +18,5 @@
 {"ts": 1797954515.5, "agent": "verifier", "id": "a9b2653d1478fa52d", "event": "stop", "verdict": "pass"}
 {"ts": 1797954520.0, "agent": "code-reviewer", "id": "a61c8b65c698f7775", "event": "start"}
 {"ts": 1797954538.4, "agent": "code-reviewer", "id": "a61c8b65c698f7775", "event": "stop", "verdict": "approve"}
+{"ts": 1797954546.2, "agent": "doc-writer", "id": "a33014b8f30db83f4", "event": "start"}
+{"ts": 1797954556.8, "agent": "doc-writer", "id": "a33014b8f30db83f4", "event": "stop", "verdict": "ok"}
