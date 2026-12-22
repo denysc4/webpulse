@@ -4,3 +4,5 @@
 {"ts": 1797955410.7, "agent": "implementer", "id": "ac71e17cb606a71b4", "event": "stop", "verdict": "green"}
 {"ts": 1797955415.5, "agent": "verifier", "id": "abc08577ef85548e0", "event": "start"}
 {"ts": 1797955445.3, "agent": "verifier", "id": "abc08577ef85548e0", "event": "stop", "verdict": "pass"}
+{"ts": 1797955449.6, "agent": "code-reviewer", "id": "a8665b57c58a73fc3", "event": "start"}
+{"ts": 1797955476.7, "agent": "code-reviewer", "id": "a8665b57c58a73fc3", "event": "stop", "verdict": "approve"}
