@@ -12,3 +12,5 @@
 {"ts": 1797961395.4, "agent": "implementer", "id": "a653f85f3a945275b", "event": "stop", "verdict": "green"}
 {"ts": 1797961400.4, "agent": "verifier", "id": "ae30b57385fe71b87", "event": "start"}
 {"ts": 1797961429.0, "agent": "verifier", "id": "ae30b57385fe71b87", "event": "stop", "verdict": "pass"}
+{"ts": 1797961433.2, "agent": "code-reviewer", "id": "ab53e54ffbe9bc644", "event": "start"}
+{"ts": 1797961455.8, "agent": "code-reviewer", "id": "ab53e54ffbe9bc644", "event": "stop", "verdict": "approve"}
