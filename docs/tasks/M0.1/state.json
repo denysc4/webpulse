@@ -1,4 +1,4 @@
 {"id": "M0.1", "flow": "light", "risky": false, "arch_core": true, "security": false,
- "status": "in_progress", "step": "docs", "tests_commit": "24b4833",
+ "status": "done", "step": "merge", "tests_commit": "24b4833",
  "rounds": {"spec": 0, "verify": 2, "review": 2, "disputes": 0}, "verify_first_pass": true,
  "review_important": 0, "review_nit": 3, "arch_violations": 0, "escalations": 0, "security_review": null, "started": "2026-12-22"}
