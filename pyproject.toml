@@ -24,10 +24,20 @@ line-length = 100
 # Recent ruff also formats Python blocks in Markdown, which would rewrite plan/.
 extend-exclude = [".claude", "*.md"]
 
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PT", "TID"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"time.sleep".msg = "Use explicit waits: WebDriverWait or webpulse.browser.waits."
+
+[tool.mypy]
+strict = true
+
 [dependency-groups]
 dev = [
     "mypy>=2.5.0",
     "packaging>=26.4",
+    "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.8",
