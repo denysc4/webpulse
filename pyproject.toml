@@ -1,0 +1,31 @@
+[project]
+name = "webpulse"
+version = "0.1.0"
+description = "Site quality audit and a configurable scraper with a dashboard"
+readme = "README.md"
+authors = [{ name = "denisc" }]
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+markers = [
+    "req(id): acceptance criterion covered by the test",
+    "integration: test that needs a real headless browser",
+]
+
+[tool.ruff]
+line-length = 100
+# Recent ruff also formats Python blocks in Markdown, which would rewrite plan/.
+extend-exclude = [".claude", "*.md"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+]

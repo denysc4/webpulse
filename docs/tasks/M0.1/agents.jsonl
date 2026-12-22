@@ -1,2 +1,4 @@
 {"ts": 1797954064.6, "agent": "test-writer", "id": "ac8e98220a16ed469", "event": "start"}
 {"ts": 1797954189.1, "agent": "test-writer", "id": "ac8e98220a16ed469", "event": "stop", "verdict": "ok"}
+{"ts": 1797954198.1, "agent": "implementer", "id": "a4dc6b7697b5a6a9a", "event": "start"}
+{"ts": 1797954229.8, "agent": "implementer", "id": "a4dc6b7697b5a6a9a", "event": "stop", "verdict": "green"}
