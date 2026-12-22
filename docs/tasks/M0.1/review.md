@@ -19,3 +19,25 @@ Verdict: **approve**. Branch `task/M0.1`, commit `2eed97e`, diff against `main`.
 - Rerun by the reviewer: `uv lock --check`, `ruff check`, `ruff format --check`, `mypy src` and `pytest` (96 passed).
 - Not treated as findings, because they belong to later tasks: ruff rules, mypy strict, the `time.sleep` ban and
   pre-commit (M0.2), import-linter (M0.5).
+
+# M0.1 code review, round 2
+
+Verdict: **approve**. Branch `task/M0.1`, commit `ef76716`; reviewed the fix commit `abaf8e1`.
+All 3 round 1 nits are fixed; 0 new findings.
+
+## Round 1 findings
+
+| # | Severity | Status | Evidence |
+|---|---|---|---|
+| 1 | nit | fixed | A trial `uv build` succeeds. The sdist and the wheel contain `LICENSE`; the wheel metadata has `License-Expression: MIT` and `License-File: LICENSE`. |
+| 2 | nit | fixed | `git check-ignore` matches `.env`, `.env.local` and `sub/.env.production`, and leaves `.env.example` and `sub/.env.example` trackable. `.dockerignore` has `**/.env` and `**/.env.*` (patterns read, no Docker build run). |
+| 3 | nit | fixed | `packaging>=26.4` is in the `dev` group and in `uv.lock`; `dependencies` is still empty. |
+
+## Side effects checked
+
+- `src/`, `tests/`, `LICENSE` and `README.md` are unchanged since the round 1 review commit `407c7d4`.
+- `uv.lock` changes only the two `dev` lists of `webpulse`; no package was added or upgraded.
+- No tracked file is matched by the new ignore rules.
+- `.dockerignore` also excludes `.env.example` from the build context. Nothing uses that file, so this is not a finding.
+- Rerun by the reviewer: `uv lock --check`, `uv sync --locked --check`, `ruff check`, `ruff format --check`, `mypy src`
+  and `pytest` (96 passed).
