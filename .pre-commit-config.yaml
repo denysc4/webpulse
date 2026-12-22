@@ -18,6 +18,6 @@ repos:
         # Not isolated: an isolated hook environment would not see the project dependencies.
         entry: uv run mypy src
         language: system
-        types_or: [python, pyi]
-        files: ^src/
+        # A change in settings or dependencies, or a deleted module, must be type-checked too.
+        always_run: true
         pass_filenames: false
