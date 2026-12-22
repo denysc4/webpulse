@@ -28,6 +28,7 @@ General DoD rule for every task: the code passes `ruff` and `mypy`, new logic is
 - **Done when:** `uv run python -c "import webpulse"` works, the first commit is made.
 
 ### M0.2 Linters, types, pre-commit — 1 h
+**Status:** ✅ done 2026-12-22, branch task/M0.2
 - Dev dependency `pre-commit` (`ruff`, `mypy`, `pytest`, `pytest-cov` are added in M0.1; this task configures them).
 - Configure `ruff` (rules `E,F,I,B,UP,SIM,PT,TID`), `mypy --strict` for `src/`.
 - Ban `time.sleep` in `src/` through `flake8-tidy-imports.banned-api` (`TID251`).
