@@ -1,0 +1,1 @@
+"""Scraped item type."""

@@ -14,6 +14,7 @@ General DoD rule for every task: the code passes `ruff` and `mypy`, new logic is
 ## M0. Project skeleton and quality tools (~5.5 h)
 
 ### M0.1 Repository initialisation — 1 h
+**Status:** ✅ done 2026-12-22, branch task/M0.1
 - `uv init --package --python 3.12 --name webpulse .` (in the repository root, src layout). The existing `README.md`
   is kept. `uv` copies the git name and email into `authors`: the user decides whether to publish them.
 - `.gitignore`, `.dockerignore`, `LICENSE` (MIT). `LICENSE` and `.python-version` belong to this task (the main session
@@ -61,6 +62,10 @@ General DoD rule for every task: the code passes `ruff` and `mypy`, new logic is
   ([ADR-0002](../docs/adr/0002-config-owns-jobs-schema.md)).
 - import-linter settings: `include_external_packages = true` (needed to forbid `selenium`) and
   `root_packages = ["webpulse", "dashboard"]`.
+- Create a minimal `dashboard/app.py` with only a docstring, so that the `dashboard` root resolves and its contract is
+  enforced from the start. The deliberate-violation test for the dashboard contract uses a file under `dashboard/pages/`.
+  Put `__init__.py` in both `dashboard/` and `dashboard/pages/` or in neither: with it only in `dashboard/`,
+  import-linter silently skips the pages.
 - `scoring.py` and `sitemap.py` get their own row in the layer table: they import only `config` and `domain`.
 - Check that the hooks from `.claude/` work: `guard_paths.py` blocks writes outside the allowed paths, `ruff_on_edit.py` formats `.py`.
 - **Done when:** `pytest --req M0.5` selects only this task's tests; there is one deliberate-violation test per contract (for example, a `selenium` import in `storage/` makes `lint-imports` fail).
@@ -265,7 +270,7 @@ General DoD rule for every task: the code passes `ruff` and `mypy`, new logic is
 
 ### M6.1 Skeleton and data access — 1.5 h
 **Depends on:** M4.3
-- `dashboard/app.py`, multipage structure, site selection in the sidebar.
+- Build on `dashboard/app.py` from M0.5: multipage structure, site selection in the sidebar.
 - Data layer: functions that return a `pandas.DataFrame` from the repository, `st.cache_data` with a TTL.
 - **Done when:** `webpulse dashboard` opens the app with a list of sites.
 
@@ -485,7 +490,8 @@ Architecture: `02-architecture.md`, "Operating modes" and decision 8.
 - **Done when:** the matrix is green in CI.
 
 ### M11.4 The `diff` stage — 1.5 h
-**Depends on:** M6.5, M10.10
+**Depends on:** M6.5, M10.10  
+**Decide before:** where `RunDiff` lives, as `reports` and `notify` must not import `pipeline` (ADR needed), see [M0.1 architecture review](../docs/tasks/M0.1/arch-review.md).
 - Finds the previous successful `Run` of the same job and combines into a `RunDiff`: new and fixed issues, score deltas, data changes.
 - The result goes into the report (a "What changed" section) and into `notify`.
 - **Done when:** two runs on `shop/v1` and `shop/v2` give a `RunDiff` with the expected changes.
