@@ -14,6 +14,7 @@ General DoD rule for every task: the code passes `ruff` and `mypy`, new logic is
 ## M0. Project skeleton and quality tools (~5.5 h)
 
 ### M0.1 Repository initialisation — 1 h
+**Status:** ✅ done 2026-12-22, branch task/M0.1
 - `uv init --package --python 3.12 --name webpulse .` (in the repository root, src layout). The existing `README.md`
   is kept. `uv` copies the git name and email into `authors`: the user decides whether to publish them.
 - `.gitignore`, `.dockerignore`, `LICENSE` (MIT). `LICENSE` and `.python-version` belong to this task (the main session
