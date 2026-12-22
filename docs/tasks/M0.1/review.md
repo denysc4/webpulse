@@ -1,6 +1,6 @@
 # M0.1 code review, round 1
 
-Verdict: **approve**. Branch `task/M0.1`, commit `2eed97e`, diff against `main`.
+Verdict: **approve**. Branch `task/M0.1`, commit `8392fd2`, diff against `main`.
 0 important findings, 3 nits.
 
 ## Findings
@@ -22,7 +22,7 @@ Verdict: **approve**. Branch `task/M0.1`, commit `2eed97e`, diff against `main`.
 
 # M0.1 code review, round 2
 
-Verdict: **approve**. Branch `task/M0.1`, commit `ef76716`; reviewed the fix commit `abaf8e1`.
+Verdict: **approve**. Branch `task/M0.1`, commit `f35cc27`; reviewed the fix commit `918d6b2`.
 All 3 round 1 nits are fixed; 0 new findings.
 
 ## Round 1 findings
@@ -35,7 +35,7 @@ All 3 round 1 nits are fixed; 0 new findings.
 
 ## Side effects checked
 
-- `src/`, `tests/`, `LICENSE` and `README.md` are unchanged since the round 1 review commit `407c7d4`.
+- `src/`, `tests/`, `LICENSE` and `README.md` are unchanged since the round 1 review commit `714ed44`.
 - `uv.lock` changes only the two `dev` lists of `webpulse`; no package was added or upgraded.
 - No tracked file is matched by the new ignore rules.
 - `.dockerignore` also excludes `.env.example` from the build context. Nothing uses that file, so this is not a finding.

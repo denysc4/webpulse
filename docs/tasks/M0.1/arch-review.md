@@ -1,6 +1,6 @@
 # M0.1 architecture review
 
-Date: 2026-12-22. Mode: `task M0.1`. Branch `task/M0.1`, commit `407c7d4`, diff against `main`.
+Date: 2026-12-22. Mode: `task M0.1`. Branch `task/M0.1`, commit `714ed44`, diff against `main`.
 
 **Verdict: concerns.** No layer violations. M0.1 can merge as it is: both concerns are about later tasks (M0.5, M11.4).
 

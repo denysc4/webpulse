@@ -1,13 +1,13 @@
 # M0.1 verification, round 1
 
-Verdict: **pass**. Branch `task/M0.1`, commit `f33f2e7`, `tests_commit` `24b4833`.
+Verdict: **pass**. Branch `task/M0.1`, commit `48826a4`, `tests_commit` `1acb750`.
 All commands were run by the verifier from the repository root.
 
 ## Gates
 
 | Gate | Command | Result |
 |---|---|---|
-| Test integrity | `git diff --exit-code 24b4833 -- tests demo_site` | pass: exit 0, no output (`demo_site/` does not exist yet) |
+| Test integrity | `git diff --exit-code 1acb750 -- tests demo_site` | pass: exit 0, no output (`demo_site/` does not exist yet) |
 | Lock file | `uv lock --check` | pass: `Resolved 16 packages` |
 | Lint | `uv run ruff check .` | pass: `All checks passed!` |
 | Format | `uv run ruff format --check .` | pass: `59 files already formatted` |
@@ -31,7 +31,7 @@ Test names refer to `tests/unit/test_project_skeleton.py`; counts include parame
 | AC7 | `test_marker_is_registered_in_pyproject` | pass | 2 passed |
 | AC8 | `test_ruff_line_length_is_explicit`, `test_ruff_skips_claude_directory` | pass | 2 passed; `line-length = 100` |
 | AC9 | `test_readme_is_kept`; manual `git diff --exit-code main -- README.md` | pass | 1 passed; manual exit 0, no output |
-| AC10 | manual `git log --oneline main` | pass | `f1e7dc7 docs(M0.1): project plan, agent workflow and ADRs` |
+| AC10 | manual `git log --oneline main` | pass | `f1d94ea docs(M0.1): project plan, agent workflow and ADRs` |
 
 ## Coverage
 
@@ -52,14 +52,14 @@ None that block the task.
 
 # M0.1 verification, round 2
 
-Verdict: **pass**. Branch `task/M0.1`, commit `abaf8e1`, `tests_commit` `24b4833`.
+Verdict: **pass**. Branch `task/M0.1`, commit `918d6b2`, `tests_commit` `1acb750`.
 All commands were rerun by the verifier from the repository root, except the path guard probe (see below).
 
 ## Gates
 
 | Gate | Command | Result |
 |---|---|---|
-| Test integrity | `git diff --exit-code 24b4833 -- tests demo_site` | pass: exit 0, no output (`demo_site/` does not exist yet) |
+| Test integrity | `git diff --exit-code 1acb750 -- tests demo_site` | pass: exit 0, no output (`demo_site/` does not exist yet) |
 | Lock file | `uv lock --check`; `uv sync --locked --check` | pass: `Resolved 16 packages`; `Would make no changes` |
 | Lint | `uv run ruff check .` | pass: `All checks passed!` |
 | Format | `uv run ruff format --check .` | pass: `59 files already formatted` |
@@ -91,7 +91,7 @@ Test names refer to `tests/unit/test_project_skeleton.py`; counts include parame
 | AC7 | `test_marker_is_registered_in_pyproject` | pass | 2 passed |
 | AC8 | `test_ruff_line_length_is_explicit`, `test_ruff_skips_claude_directory` | pass | 2 passed |
 | AC9 | `test_readme_is_kept`; manual `git diff --exit-code main -- README.md` | pass | 1 passed; manual exit 0, no output |
-| AC10 | manual `git log --oneline main` | pass | `f1e7dc7 docs(M0.1): project plan, agent workflow and ADRs` |
+| AC10 | manual `git log --oneline main` | pass | `f1d94ea docs(M0.1): project plan, agent workflow and ADRs` |
 
 ## Coverage
 
